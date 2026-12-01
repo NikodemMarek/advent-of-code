@@ -52,17 +52,14 @@ fn is_in_ranges(num: usize, ranges: &[(usize, usize)]) -> bool {
     return false;
 }
 
-pub(crate) struct D5P1;
-impl Solution<usize> for D5P1 {
-    fn solution(input: impl Input) -> usize {
-        let mut input = input.lines();
+fn solution(input: impl Input) -> usize {
+    let mut input = input.lines();
 
-        let ranges = get_ranges(input.by_ref().take_while(|l| **l != *""));
-        input
-            .map(|ingredient| ingredient.parse().unwrap())
-            .filter(|ingredient| is_in_ranges(*ingredient, &ranges))
-            .count()
-    }
+    let ranges = get_ranges(input.by_ref().take_while(|l| **l != *""));
+    input
+        .map(|ingredient| ingredient.parse().unwrap())
+        .filter(|ingredient| is_in_ranges(*ingredient, &ranges))
+        .count()
 }
 
-crate::register!(2025, 5, 1, D5P1::solution);
+crate::register!(2025, 5, 1, solution);

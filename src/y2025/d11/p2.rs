@@ -88,17 +88,14 @@ fn find_paths(
     paths_reaching_out
 }
 
-pub(crate) struct D11P2;
-impl Solution<usize> for D11P2 {
-    fn solution(input: impl Input) -> usize {
-        let trees = input
-            .lines()
-            .map(|l| parse_line(l))
-            .collect::<HashMap<_, _>>();
+fn solution(input: impl Input) -> usize {
+    let trees = input
+        .lines()
+        .map(|l| parse_line(l))
+        .collect::<HashMap<_, _>>();
 
-        let mut nodes_ref = FromNodeToOutThrough::new();
-        find_paths(&mut nodes_ref, "svr", &trees, Reached::None, 0)
-    }
+    let mut nodes_ref = FromNodeToOutThrough::new();
+    find_paths(&mut nodes_ref, "svr", &trees, Reached::None, 0)
 }
 
-crate::register!(2025, 11, 2, D11P2::solution);
+crate::register!(2025, 11, 2, solution);

@@ -28,23 +28,20 @@ fn eval_splits(
         })
 }
 
-pub(crate) struct D7P1;
-impl Solution<usize> for D7P1 {
-    fn solution(input: impl Input) -> usize {
-        let mut lines = input.lines();
-        let source = lines.next().unwrap().find('S').unwrap();
-        let splitters = lines.map(|l| get_splitter_positions(&l));
+fn solution(input: impl Input) -> usize {
+    let mut lines = input.lines();
+    let source = lines.next().unwrap().find('S').unwrap();
+    let splitters = lines.map(|l| get_splitter_positions(&l));
 
-        splitters
-            .fold(
-                (0, HashSet::from([source])),
-                |(splits, beam_positions), splitter_positions| {
-                    let (new_splits, new_beams) = eval_splits(&beam_positions, &splitter_positions);
-                    (splits + new_splits, new_beams)
-                },
-            )
-            .0
-    }
+    splitters
+        .fold(
+            (0, HashSet::from([source])),
+            |(splits, beam_positions), splitter_positions| {
+                let (new_splits, new_beams) = eval_splits(&beam_positions, &splitter_positions);
+                (splits + new_splits, new_beams)
+            },
+        )
+        .0
 }
 
-crate::register!(2025, 7, 1, D7P1::solution);
+crate::register!(2025, 7, 1, solution);

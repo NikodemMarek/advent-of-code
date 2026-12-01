@@ -73,15 +73,12 @@ fn get_lowest_clicks(
     }
 }
 
-pub(crate) struct D10P1;
-impl Solution<usize> for D10P1 {
-    fn solution(input: impl Input) -> usize {
-        input
-            .lines()
-            .map(|l| Machine::from(l))
-            .map(|machine| get_lowest_clicks(machine))
-            .sum()
-    }
+fn solution(input: impl Input) -> usize {
+    input
+        .lines()
+        .map(|l| Machine::from(l))
+        .map(|machine| get_lowest_clicks(machine))
+        .sum()
 }
 
-crate::register!(2025, 10, 1, D10P1::solution);
+crate::register!(2025, 10, 1, solution);

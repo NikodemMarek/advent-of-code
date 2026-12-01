@@ -176,28 +176,25 @@ fn generate_rectangles(points: &[Coord]) -> impl Iterator<Item = Rectangle> {
         })
 }
 
-pub(crate) struct D9P2;
-impl Solution<usize> for D9P2 {
-    fn solution(input: impl Input) -> usize {
-        let points = get_points(input.lines());
+fn solution(input: impl Input) -> usize {
+    let points = get_points(input.lines());
 
-        let edges = generate_edges(&points);
-        let rectangles = generate_rectangles(&points);
+    let edges = generate_edges(&points);
+    let rectangles = generate_rectangles(&points);
 
-        rectangles
-            .map(|r| (r.area(), r))
-            .fold(0, |max_area, (area, r)| {
-                if (max_area < area)
-                    && r.is_center_inside(&edges)
-                    && !r.collides(&edges)
-                    && !r.has_edge_inside(&edges)
-                {
-                    area
-                } else {
-                    max_area
-                }
-            })
-    }
+    rectangles
+        .map(|r| (r.area(), r))
+        .fold(0, |max_area, (area, r)| {
+            if (max_area < area)
+                && r.is_center_inside(&edges)
+                && !r.collides(&edges)
+                && !r.has_edge_inside(&edges)
+            {
+                area
+            } else {
+                max_area
+            }
+        })
 }
 
-crate::register!(2025, 9, 2, D9P2::solution);
+crate::register!(2025, 9, 2, solution);

@@ -40,11 +40,8 @@ fn max_line_joltage(line: &str) -> usize {
     digits.iter().fold(0, |sum, digit| sum * 10 + digit)
 }
 
-pub(crate) struct D3P2;
-impl Solution<usize> for D3P2 {
-    fn solution(input: impl Input) -> usize {
-        input.lines().map(|l| max_line_joltage(&l)).sum()
-    }
+fn solution(input: impl Input) -> usize {
+    input.lines().map(|l| max_line_joltage(&l)).sum()
 }
 
-crate::register!(2025, 3, 2, D3P2::solution);
+crate::register!(2025, 3, 2, solution);

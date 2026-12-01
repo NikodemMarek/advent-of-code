@@ -36,19 +36,16 @@ fn neighbours_array(array: &Vec<Vec<char>>) -> Vec<Vec<usize>> {
     neighbours
 }
 
-pub(crate) struct D4P1;
-impl Solution<usize> for D4P1 {
-    fn solution(input: impl Input) -> usize {
-        let array = input
-            .lines()
-            .map(|l| l.chars().collect::<Vec<_>>())
-            .collect::<Vec<_>>();
-        let neighbours = neighbours_array(&array);
+fn solution(input: impl Input) -> usize {
+    let array = input
+        .lines()
+        .map(|l| l.chars().collect::<Vec<_>>())
+        .collect::<Vec<_>>();
+    let neighbours = neighbours_array(&array);
 
-        carth(array.len(), array[0].len())
-            .filter(|(m, n)| neighbours[*m][*n] < 4 && array[*m][*n] == '@')
-            .count()
-    }
+    carth(array.len(), array[0].len())
+        .filter(|(m, n)| neighbours[*m][*n] < 4 && array[*m][*n] == '@')
+        .count()
 }
 
-crate::register!(2025, 4, 1, D4P1::solution);
+crate::register!(2025, 4, 1, solution);

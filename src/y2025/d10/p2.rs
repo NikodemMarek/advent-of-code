@@ -194,17 +194,14 @@ fn configure(joltages: Joltages, patterns: &Patterns) -> Option<usize> {
     get_min_presses(&mut cache, patterns, joltages)
 }
 
-pub(crate) struct D10P2;
-impl Solution<usize> for D10P2 {
-    fn solution(input: impl Input) -> usize {
-        input
-            .lines()
-            .map(|l| Machine::from(l))
-            .map(|Machine { buttons, joltages }| {
-                configure(joltages, &genereate_patterns(&buttons)).unwrap()
-            })
-            .sum()
-    }
+fn solution(input: impl Input) -> usize {
+    input
+        .lines()
+        .map(|l| Machine::from(l))
+        .map(|Machine { buttons, joltages }| {
+            configure(joltages, &genereate_patterns(&buttons)).unwrap()
+        })
+        .sum()
 }
 
-crate::register!(2025, 10, 2, D10P2::solution);
+crate::register!(2025, 10, 2, solution);

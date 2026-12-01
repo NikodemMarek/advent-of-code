@@ -52,11 +52,8 @@ fn is_in_ranges(num: usize, ranges: &[(usize, usize)]) -> bool {
     return false;
 }
 
-pub(crate) struct D2P1;
-impl Solution<usize> for D2P1 {
-    fn solution(input: impl Input) -> usize {
-        sum_doubles(&get_ranges(input))
-    }
+fn solution(input: impl Input) -> usize {
+    sum_doubles(&get_ranges(input))
 }
 
-crate::register!(2025, 2, 1, D2P1::solution);
+crate::register!(2025, 2, 1, solution);

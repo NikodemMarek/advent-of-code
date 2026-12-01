@@ -33,13 +33,10 @@ fn merge_range(
     }
 }
 
-pub(crate) struct D5P2;
-impl Solution<usize> for D5P2 {
-    fn solution(input: impl Input) -> usize {
-        get_ranges(input.lines().by_ref().take_while(|l| **l != *""))
-            .iter()
-            .fold(0, |sum, (start, end)| sum + end - start + 1)
-    }
+fn solution(input: impl Input) -> usize {
+    get_ranges(input.lines().by_ref().take_while(|l| **l != *""))
+        .iter()
+        .fold(0, |sum, (start, end)| sum + end - start + 1)
 }
 
-crate::register!(2025, 5, 2, D5P2::solution);
+crate::register!(2025, 5, 2, solution);

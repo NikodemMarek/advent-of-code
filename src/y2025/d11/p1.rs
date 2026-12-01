@@ -25,16 +25,13 @@ fn find_paths(check_node: &str, trees: &HashMap<Box<str>, Vec<Box<str>>>, depth:
         .sum()
 }
 
-pub(crate) struct D11P1;
-impl Solution<usize> for D11P1 {
-    fn solution(input: impl Input) -> usize {
-        let trees = input
-            .lines()
-            .map(|l| parse_line(l))
-            .collect::<HashMap<_, _>>();
+fn solution(input: impl Input) -> usize {
+    let trees = input
+        .lines()
+        .map(|l| parse_line(l))
+        .collect::<HashMap<_, _>>();
 
-        find_paths("you", &trees, 0)
-    }
+    find_paths("you", &trees, 0)
 }
 
-crate::register!(2025, 11, 1, D11P1::solution);
+crate::register!(2025, 11, 1, solution);
