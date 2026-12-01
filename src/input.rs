@@ -6,13 +6,11 @@ use std::{
 pub trait Input {
     fn lines(&self) -> impl Iterator<Item = Box<str>>;
     fn split_delimeter(&self, delimeter: &'static char) -> impl Iterator<Item = Box<str>> {
-        self.lines()
-            .map(|l| {
-                l.split(*delimeter)
-                    .map(|e| String::into_boxed_str(e.to_owned()))
-                    .collect::<Vec<_>>()
-            })
-            .flatten()
+        self.lines().flat_map(|l| {
+            l.split(*delimeter)
+                .map(|e| String::into_boxed_str(e.to_owned()))
+                .collect::<Vec<_>>()
+        })
     }
 }
 

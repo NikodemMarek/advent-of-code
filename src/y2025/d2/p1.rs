@@ -6,13 +6,13 @@ fn get_ranges(input: impl Input) -> Vec<(usize, usize)> {
         .map(|range| {
             let mut split = range.splitn(2, '-');
             (
-                split.nth(0).unwrap().parse().unwrap(),
-                split.nth(0).unwrap().parse().unwrap(),
+                split.next().unwrap().parse().unwrap(),
+                split.next().unwrap().parse().unwrap(),
             )
         })
         .collect::<Vec<_>>();
     ranges.sort();
-    return ranges;
+    ranges
 }
 
 fn double(digits: u32, num: usize) -> usize {
@@ -49,7 +49,7 @@ fn is_in_ranges(num: usize, ranges: &[(usize, usize)]) -> bool {
             return true;
         }
     }
-    return false;
+    false
 }
 
 fn solution(input: impl Input) -> usize {

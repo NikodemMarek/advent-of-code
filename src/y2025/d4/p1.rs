@@ -4,7 +4,7 @@ fn carth(m: usize, n: usize) -> impl Iterator<Item = (usize, usize)> {
     (0..m).flat_map(move |m| (0..n).map(move |n| (m, n)))
 }
 
-fn neighbours_array(array: &Vec<Vec<char>>) -> Vec<Vec<usize>> {
+fn neighbours_array(array: &[Vec<char>]) -> Vec<Vec<usize>> {
     let size_m = array.len();
     let size_n = array[0].len();
     let mut neighbours = (0..size_m)

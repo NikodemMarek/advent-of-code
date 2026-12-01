@@ -5,12 +5,9 @@ const DIAL_MAX: u8 = 100;
 
 #[derive(PartialEq, Debug)]
 struct Rotation(bool, u16);
-impl Into<Rotation> for &str {
-    fn into(self) -> Rotation {
-        Rotation(
-            self.as_bytes()[0] as char == 'R',
-            self[1..].parse().unwrap(),
-        )
+impl From<&str> for Rotation {
+    fn from(val: &str) -> Self {
+        Rotation(val.as_bytes()[0] as char == 'R', val[1..].parse().unwrap())
     }
 }
 impl From<Rotation> for u8 {

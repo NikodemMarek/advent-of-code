@@ -1,12 +1,12 @@
 use crate::prelude::*;
 
-fn get_ranges<'a>(lines: impl Iterator<Item = Box<str>>) -> Vec<(usize, usize)> {
+fn get_ranges(lines: impl Iterator<Item = Box<str>>) -> Vec<(usize, usize)> {
     let mut ranges = lines
         .map(|range| {
             let mut split = range.splitn(2, '-');
             (
-                split.nth(0).unwrap().parse().unwrap(),
-                split.nth(0).unwrap().parse().unwrap(),
+                split.next().unwrap().parse().unwrap(),
+                split.next().unwrap().parse().unwrap(),
             )
         })
         .collect::<Vec<_>>();

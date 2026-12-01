@@ -5,12 +5,9 @@ const DIAL_MAX: i16 = 100;
 
 #[derive(PartialEq, Debug)]
 struct Rotation(bool, u16);
-impl Into<Rotation> for &str {
-    fn into(self) -> Rotation {
-        Rotation(
-            self.as_bytes()[0] as char == 'R',
-            self[1..].parse().unwrap(),
-        )
+impl From<&str> for Rotation {
+    fn from(val: &str) -> Self {
+        Rotation(val.as_bytes()[0] as char == 'R', val[1..].parse().unwrap())
     }
 }
 impl From<Rotation> for i16 {
@@ -25,8 +22,8 @@ fn solution(input: impl Input) -> usize {
         .map(|l| (&*l).into())
         .map(|r: Rotation| r.into())
         .fold((DIAL_START, 0), |(position, zeros), r: i16| {
-            let mut full_turns = (r / DIAL_MAX as i16).abs();
-            let reminder = r % DIAL_MAX as i16;
+            let mut full_turns = (r / DIAL_MAX).abs();
+            let reminder = r % DIAL_MAX;
 
             let new_position = (position
                 + if reminder > 0 {

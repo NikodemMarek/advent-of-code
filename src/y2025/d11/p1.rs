@@ -1,7 +1,7 @@
 use crate::prelude::*;
 use std::collections::HashMap;
 
-fn parse_line(line: Box<str>) -> (Box<str>, Vec<Box<str>>) {
+fn parse_line(line: &str) -> (Box<str>, Vec<Box<str>>) {
     let mut parts = line.split(' ');
     let root_name = parts.next().unwrap().to_string();
     let root_name = &root_name[..root_name.len() - 1];
@@ -28,7 +28,7 @@ fn find_paths(check_node: &str, trees: &HashMap<Box<str>, Vec<Box<str>>>, depth:
 fn solution(input: impl Input) -> usize {
     let trees = input
         .lines()
-        .map(|l| parse_line(l))
+        .map(|l| parse_line(&l))
         .collect::<HashMap<_, _>>();
 
     find_paths("you", &trees, 0)

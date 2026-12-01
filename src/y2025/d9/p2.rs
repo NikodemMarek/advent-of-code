@@ -40,7 +40,7 @@ fn is_point_inside(point: Coord, edges: &[Edge]) -> bool {
     let down = Edge::new(Coord::new(point.x, 0), point);
 
     fn ooz(t: bool) -> usize {
-        t.then(|| 1).unwrap_or(0)
+        if t { 1 } else { 0 }
     }
 
     let int = edges.iter().fold([0, 0, 0, 0], |intersections, edge| {
@@ -108,9 +108,11 @@ impl Rectangle {
 }
 
 fn sorted_edge(a: Coord, b: Coord) -> (Coord, Coord) {
-    (a.x <= b.x && a.y <= b.y)
-        .then(|| (a, b))
-        .unwrap_or_else(|| (b, a))
+    if a.x <= b.x && a.y <= b.y {
+        (a, b)
+    } else {
+        (b, a)
+    }
 }
 
 #[derive(Debug)]
@@ -121,9 +123,11 @@ enum Edge {
 impl Edge {
     fn new(a: Coord, b: Coord) -> Self {
         let (a, b) = sorted_edge(a, b);
-        (a.x == b.x)
-            .then(|| Self::V(a, b))
-            .unwrap_or_else(|| Self::H(a, b))
+        if a.x == b.x {
+            Self::V(a, b)
+        } else {
+            Self::H(a, b)
+        }
     }
 
     fn intersects(&self, other: &Edge) -> bool {

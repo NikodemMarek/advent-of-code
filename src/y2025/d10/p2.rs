@@ -144,8 +144,8 @@ impl Joltages {
 
     fn sub(&self, value: Joltages) -> Option<Joltages> {
         let mut result = [0; 16];
-        for i in 0..16 {
-            result[i] = self.0[i].checked_sub(value.0[i])?;
+        for (i, item) in result.iter_mut().enumerate() {
+            *item = self.0[i].checked_sub(value.0[i])?;
         }
         Some(Joltages(result))
     }
@@ -197,7 +197,7 @@ fn configure(joltages: Joltages, patterns: &Patterns) -> Option<usize> {
 fn solution(input: impl Input) -> usize {
     input
         .lines()
-        .map(|l| Machine::from(l))
+        .map(Machine::from)
         .map(|Machine { buttons, joltages }| {
             configure(joltages, &genereate_patterns(&buttons)).unwrap()
         })

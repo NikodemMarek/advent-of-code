@@ -7,8 +7,8 @@ fn get_ranges(input: impl Input) -> Vec<(usize, usize)> {
         .map(|range| {
             let mut split = range.splitn(2, '-');
             (
-                split.nth(0).unwrap().parse().unwrap(),
-                split.nth(0).unwrap().parse().unwrap(),
+                split.next().unwrap().parse().unwrap(),
+                split.next().unwrap().parse().unwrap(),
             )
         })
         .collect::<Vec<_>>();
@@ -22,9 +22,7 @@ fn repeat(digits: u32, num: usize, times: u32) -> Option<usize> {
     let mut fin = num;
     let shift = 10usize.pow(digits);
     for _ in 1..times {
-        let Some(next) = fin.checked_mul(shift) else {
-            return None;
-        };
+        let next = fin.checked_mul(shift)?;
         fin = num + next;
     }
     Some(fin)
@@ -78,7 +76,7 @@ fn is_in_ranges(num: usize, ranges: &[(usize, usize)]) -> bool {
             return true;
         }
     }
-    return false;
+    false
 }
 
 fn solution(input: impl Input) -> usize {

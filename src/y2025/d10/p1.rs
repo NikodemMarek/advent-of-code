@@ -76,8 +76,8 @@ fn get_lowest_clicks(
 fn solution(input: impl Input) -> usize {
     input
         .lines()
-        .map(|l| Machine::from(l))
-        .map(|machine| get_lowest_clicks(machine))
+        .map(Machine::from)
+        .map(get_lowest_clicks)
         .sum()
 }
 
