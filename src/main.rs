@@ -1,6 +1,7 @@
 mod input;
 mod solution;
 mod y2025;
+mod y2026;
 
 pub use solution::Entry;
 
