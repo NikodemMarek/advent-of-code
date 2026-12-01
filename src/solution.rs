@@ -2,9 +2,8 @@ use std::fmt::Display;
 
 use crate::input::{FileInput, Input};
 
-pub trait Solution<T: Display> {
-    fn solution(input: impl Input) -> T;
-}
+pub trait Solution<T: Display>: Fn(&mut dyn Input) -> T {}
+impl<T: Display, F: Fn(&mut dyn Input) -> T> Solution<T> for F {}
 
 #[repr(C)]
 pub struct Entry {

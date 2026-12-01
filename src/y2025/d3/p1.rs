@@ -20,11 +20,8 @@ fn max_line_joltage(line: &str) -> u32 {
     bigger * 10 + smaller
 }
 
-pub(crate) struct D3P1;
-impl Solution<u32> for D3P1 {
-    fn solution(input: impl Input) -> u32 {
-        input.lines().map(|l| max_line_joltage(&l)).sum()
-    }
+fn solution(input: impl Input) -> u32 {
+    input.lines().map(|l| max_line_joltage(&l)).sum()
 }
 
-crate::register!(2025, 3, 1, D3P1::solution);
+crate::register!(2025, 3, 1, solution);

@@ -19,24 +19,22 @@ impl NLeastCommon {
     }
 }
 
-struct D1P2;
-impl Solution<usize> for D1P2 {
-    fn solution(input: impl Input) -> usize {
-        let all = input.lines().map(|l| l.parse::<usize>().unwrap()).fold(
-            HashMap::new(),
-            |mut ids, id| {
+fn solution(input: impl Input) -> usize {
+    let all =
+        input
+            .lines()
+            .map(|l| l.parse::<usize>().unwrap())
+            .fold(HashMap::new(), |mut ids, id| {
                 ids.entry(id).and_modify(|count| *count += 1).or_insert(1);
                 ids
-            },
-        );
+            });
 
-        let mut common = NLeastCommon(3, HashMap::new());
-        for (id, count) in all.into_iter() {
-            common.insert(id, count);
-        }
-
-        common.1.keys().product()
+    let mut common = NLeastCommon(3, HashMap::new());
+    for (id, count) in all.into_iter() {
+        common.insert(id, count);
     }
+
+    common.1.keys().product()
 }
 
-crate::register!(2026, 1, 2, D1P2::solution);
+crate::register!(2026, 1, 2, solution);

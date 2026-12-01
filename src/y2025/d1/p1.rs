@@ -24,19 +24,16 @@ impl From<Rotation> for u8 {
     }
 }
 
-pub(crate) struct D1P1;
-impl Solution<usize> for D1P1 {
-    fn solution(input: impl Input) -> usize {
-        input
-            .lines()
-            .map(|l| (&*l).into())
-            .map(|r: Rotation| r.into())
-            .fold((DIAL_START, 0), |(position, zeros), r: u8| {
-                let position = (position + r) % DIAL_MAX;
-                (position, if position == 0 { zeros + 1 } else { zeros })
-            })
-            .1
-    }
+fn solution(input: impl Input) -> usize {
+    input
+        .lines()
+        .map(|l| (&*l).into())
+        .map(|r: Rotation| r.into())
+        .fold((DIAL_START, 0), |(position, zeros), r: u8| {
+            let position = (position + r) % DIAL_MAX;
+            (position, if position == 0 { zeros + 1 } else { zeros })
+        })
+        .1
 }
 
-crate::register!(2025, 1, 1, D1P1::solution);
+crate::register!(2025, 1, 1, solution);

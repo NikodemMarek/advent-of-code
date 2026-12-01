@@ -48,22 +48,19 @@ fn parse_input(mut input: impl Iterator<Item = Box<str>>) -> (Box<[Present]>, Ha
     (presents.into(), regions)
 }
 
-pub(crate) struct D12P1;
-impl Solution<usize> for D12P1 {
-    fn solution(input: impl Input) -> usize {
-        let (presents, regions) = parse_input(input.lines());
+fn solution(input: impl Input) -> usize {
+    let (presents, regions) = parse_input(input.lines());
 
-        regions
-            .iter()
-            .map(|region| {
-                let presents_area = std::iter::zip(&region.presents, &presents)
-                    .map(|(number_of_presents, present)| number_of_presents * present.elements)
-                    .sum();
-                (region, presents_area)
-            })
-            .filter(|(region, presents_space)| region.area() >= *presents_space)
-            .count()
-    }
+    regions
+        .iter()
+        .map(|region| {
+            let presents_area = std::iter::zip(&region.presents, &presents)
+                .map(|(number_of_presents, present)| number_of_presents * present.elements)
+                .sum();
+            (region, presents_area)
+        })
+        .filter(|(region, presents_space)| region.area() >= *presents_space)
+        .count()
 }
 
-crate::register!(2025, 12, 1, D12P1::solution);
+crate::register!(2025, 12, 1, solution);

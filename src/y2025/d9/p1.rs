@@ -25,16 +25,13 @@ fn walk_non_repeating(n: usize) -> impl Iterator<Item = (usize, usize)> {
     (0..(n - 1)).flat_map(move |i| (i..n).map(move |j| (i, j)))
 }
 
-pub(crate) struct D9P1;
-impl Solution<usize> for D9P1 {
-    fn solution(input: impl Input) -> usize {
-        let points = get_points(input.lines());
+fn solution(input: impl Input) -> usize {
+    let points = get_points(input.lines());
 
-        walk_non_repeating(points.len())
-            .map(|(i, j)| area(&points[i], &points[j]))
-            .max()
-            .unwrap()
-    }
+    walk_non_repeating(points.len())
+        .map(|(i, j)| area(&points[i], &points[j]))
+        .max()
+        .unwrap()
 }
 
-crate::register!(2025, 9, 1, D9P1::solution);
+crate::register!(2025, 9, 1, solution);

@@ -72,24 +72,21 @@ fn remove_rolls(array: &mut Vec<Vec<char>>, neighbours: &mut Vec<Vec<u8>>) -> us
         .count()
 }
 
-pub(crate) struct D4P2;
-impl Solution<usize> for D4P2 {
-    fn solution(input: impl Input) -> usize {
-        let mut array = input
-            .lines()
-            .map(|l| l.chars().collect::<Vec<_>>())
-            .collect::<Vec<_>>();
-        let mut neighbours = neighbours_array(&array);
+fn solution(input: impl Input) -> usize {
+    let mut array = input
+        .lines()
+        .map(|l| l.chars().collect::<Vec<_>>())
+        .collect::<Vec<_>>();
+    let mut neighbours = neighbours_array(&array);
 
-        let mut removed_total = 0;
-        loop {
-            let removed = remove_rolls(&mut array, &mut neighbours);
-            if removed == 0 {
-                return removed_total;
-            }
-            removed_total += removed;
+    let mut removed_total = 0;
+    loop {
+        let removed = remove_rolls(&mut array, &mut neighbours);
+        if removed == 0 {
+            return removed_total;
         }
+        removed_total += removed;
     }
 }
 
-crate::register!(2025, 4, 2, D4P2::solution);
+crate::register!(2025, 4, 2, solution);

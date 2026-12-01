@@ -70,39 +70,36 @@ fn merge_circuits(circuits: &mut Vec<HashSet<usize>>, (a, b): (usize, usize)) {
     }
 }
 
-pub(crate) struct D8P2;
-impl Solution<usize> for D8P2 {
-    fn solution(input: impl Input) -> usize {
-        let points = get_points(input.lines());
+fn solution(input: impl Input) -> usize {
+    let points = get_points(input.lines());
 
-        let mut shortest_distances = BinaryHeap::with_capacity(1000 * 1000);
-        for i in 0..(points.len() - 1) {
-            for j in (i + 1)..(points.len()) {
-                let pa = &points[i];
-                let pb = &points[j];
-                let dist = pa.distance(pb);
+    let mut shortest_distances = BinaryHeap::with_capacity(1000 * 1000);
+    for i in 0..(points.len() - 1) {
+        for j in (i + 1)..(points.len()) {
+            let pa = &points[i];
+            let pb = &points[j];
+            let dist = pa.distance(pb);
 
-                shortest_distances.push(Dist(dist, i, j));
-            }
+            shortest_distances.push(Dist(dist, i, j));
         }
-
-        let mut last_two = (0, 0);
-        shortest_distances.into_sorted_vec().into_iter().fold(
-            Vec::<HashSet<_>>::new(),
-            |mut circuits, Dist(_, a, b)| {
-                if circuits.len() == 1 && circuits[0].len() == points.len() {
-                    return circuits;
-                }
-                merge_circuits(&mut circuits, (a, b));
-                last_two = (a, b);
-                circuits
-            },
-        );
-
-        let point_a = &points[last_two.0];
-        let point_b = &points[last_two.1];
-        point_a.0 * point_b.0
     }
+
+    let mut last_two = (0, 0);
+    shortest_distances.into_sorted_vec().into_iter().fold(
+        Vec::<HashSet<_>>::new(),
+        |mut circuits, Dist(_, a, b)| {
+            if circuits.len() == 1 && circuits[0].len() == points.len() {
+                return circuits;
+            }
+            merge_circuits(&mut circuits, (a, b));
+            last_two = (a, b);
+            circuits
+        },
+    );
+
+    let point_a = &points[last_two.0];
+    let point_b = &points[last_two.1];
+    point_a.0 * point_b.0
 }
 
-crate::register!(2025, 8, 2, D8P2::solution);
+crate::register!(2025, 8, 2, solution);
