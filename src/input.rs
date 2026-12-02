@@ -17,12 +17,8 @@ pub trait Input<'a> {
 
 pub struct FileInput(Box<str>);
 impl FileInput {
-    pub fn new(file_path: &str) -> Self {
-        Self(
-            std::fs::read_to_string(file_path)
-                .expect("Could not read input file")
-                .into_boxed_str(),
-        )
+    pub fn new(file_path: &str) -> Result<Self, std::io::Error> {
+        Ok(Self(std::fs::read_to_string(file_path)?.into_boxed_str()))
     }
 }
 impl<'a> Input<'a> for FileInput {

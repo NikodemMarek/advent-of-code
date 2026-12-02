@@ -46,7 +46,7 @@ fn handle_err() -> Result<(), String> {
         file_path,
     } = params()?;
 
-    let input = input::FileInput::new(&file_path);
+    let input = input::FileInput::new(&file_path).map_err(|_| "Could not read input file!")?;
     let solution = solution::get_solution(year, day, part)?;
 
     let result = solution(&(&input).into());
