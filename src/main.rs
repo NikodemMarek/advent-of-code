@@ -1,3 +1,4 @@
+mod bench;
 mod cli;
 mod input;
 mod solution;

@@ -53,12 +53,6 @@ impl Display for GetSolutionErrors {
         }
     }
 }
-impl From<GetSolutionErrors> for String {
-    fn from(err: GetSolutionErrors) -> Self {
-        format!("{}", err)
-    }
-}
-
 pub(crate) fn get_solution(
     year: usize,
     day: usize,
