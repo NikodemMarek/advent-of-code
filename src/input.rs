@@ -37,3 +37,15 @@ impl Input for FileInput {
             .map(String::into_boxed_str)
     }
 }
+
+pub struct StrInput(Vec<Box<str>>);
+impl From<FileInput> for StrInput {
+    fn from(input: FileInput) -> Self {
+        Self(input.lines().collect())
+    }
+}
+impl Input for StrInput {
+    fn lines(self) -> impl Iterator<Item = Box<str>> {
+        self.0.into_iter()
+    }
+}

@@ -49,7 +49,7 @@ fn handle_err() -> Result<(), String> {
     let input = input::FileInput::new(&file_path);
     let solution = solution::get_solution(year, day, part)?;
 
-    let result = solution(input);
+    let result = solution(input.into());
     println!("Result -----------------------------------------------");
     println!("{result}");
     println!("------------------------------------------------------");

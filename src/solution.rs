@@ -1,16 +1,18 @@
 use std::fmt::Display;
 
-use crate::input::{FileInput, Input};
+use crate::input::{Input, StrInput};
 
 pub trait Solution<T: Display>: Fn(&mut dyn Input) -> T {}
 impl<T: Display, F: Fn(&mut dyn Input) -> T> Solution<T> for F {}
+
+pub(crate) type SolutionFn = fn(StrInput) -> String;
 
 #[repr(C)]
 pub struct Entry {
     pub year: usize,
     pub day: usize,
     pub part: usize,
-    pub solution: fn(FileInput) -> String,
+    pub solution: SolutionFn,
 }
 
 #[inline(always)]
@@ -61,7 +63,7 @@ pub(crate) fn get_solution(
     year: usize,
     day: usize,
     part: usize,
-) -> Result<fn(FileInput) -> String, GetSolutionErrors> {
+) -> Result<SolutionFn, GetSolutionErrors> {
     let solutions = solutions();
     let year_solutions = solutions
         .iter()
