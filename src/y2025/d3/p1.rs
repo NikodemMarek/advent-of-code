@@ -20,8 +20,8 @@ fn max_line_joltage(line: &str) -> u32 {
     bigger * 10 + smaller
 }
 
-fn solution(input: impl Input) -> u32 {
-    input.lines().map(|l| max_line_joltage(&l)).sum()
+fn solution<'a>(input: &'a impl Input<'a>) -> u32 {
+    input.lines().map(max_line_joltage).sum()
 }
 
 crate::register!(2025, 3, 1, solution);

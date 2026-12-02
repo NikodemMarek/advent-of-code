@@ -36,7 +36,7 @@ fn neighbours_array(array: &[Vec<char>]) -> Vec<Vec<usize>> {
     neighbours
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     let array = input
         .lines()
         .map(|l| l.chars().collect::<Vec<_>>())

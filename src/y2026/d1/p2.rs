@@ -19,7 +19,7 @@ impl NLeastCommon {
     }
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     let all =
         input
             .lines()

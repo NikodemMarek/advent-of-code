@@ -5,7 +5,7 @@ use crate::input::{Input, StrInput};
 pub trait Solution<T: Display>: Fn(&mut dyn Input) -> T {}
 impl<T: Display, F: Fn(&mut dyn Input) -> T> Solution<T> for F {}
 
-pub(crate) type SolutionFn = fn(StrInput) -> String;
+pub(crate) type SolutionFn = fn(&StrInput<'_>) -> String;
 
 #[repr(C)]
 pub struct Entry {

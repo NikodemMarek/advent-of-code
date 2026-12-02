@@ -1,14 +1,14 @@
 use crate::prelude::*;
 
-fn get_column(line: &str) -> Vec<Box<str>> {
+fn get_column(line: &str) -> Vec<&str> {
     line.split(' ')
-        .map(|s| s.trim().into())
-        .filter(|s: &Box<str>| !s.is_empty())
+        .map(|s| s.trim())
+        .filter(|s| !s.is_empty())
         .collect()
 }
 
-fn solution(input: impl Input) -> usize {
-    let mut columns = input.lines().map(|l| get_column(&l)).collect::<Vec<_>>();
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
+    let mut columns = input.lines().map(get_column).collect::<Vec<_>>();
     let operators = columns.pop().unwrap();
 
     let mut values = columns
@@ -20,7 +20,7 @@ fn solution(input: impl Input) -> usize {
         .fold(initial_value, move |prev, values| {
             std::iter::zip(operators.clone(), std::iter::zip(prev, values))
                 .map(|(operator, (prev, value))| {
-                    if operator == "*".into() {
+                    if operator == "*" {
                         prev * value
                     } else {
                         prev + value

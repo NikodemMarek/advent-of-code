@@ -25,11 +25,8 @@ fn find_paths(check_node: &str, trees: &HashMap<Box<str>, Vec<Box<str>>>, depth:
         .sum()
 }
 
-fn solution(input: impl Input) -> usize {
-    let trees = input
-        .lines()
-        .map(|l| parse_line(&l))
-        .collect::<HashMap<_, _>>();
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
+    let trees = input.lines().map(parse_line).collect::<HashMap<_, _>>();
 
     find_paths("you", &trees, 0)
 }

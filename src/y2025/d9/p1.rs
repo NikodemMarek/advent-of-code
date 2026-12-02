@@ -1,8 +1,8 @@
 use crate::prelude::*;
 
 struct Coord(usize, usize);
-impl From<Box<str>> for Coord {
-    fn from(value: Box<str>) -> Self {
+impl From<&str> for Coord {
+    fn from(value: &str) -> Self {
         let mut coords = value.split(',');
         Self(
             coords.next().unwrap().parse().unwrap(),
@@ -11,8 +11,8 @@ impl From<Box<str>> for Coord {
     }
 }
 
-fn get_points(lines: impl Iterator<Item = Box<str>>) -> Vec<Coord> {
-    lines.map(Coord::from).collect()
+fn get_points<'a>(input: &'a impl Input<'a>) -> Vec<Coord> {
+    input.lines().map(Coord::from).collect()
 }
 
 fn area(Coord(c1x, c1y): &Coord, Coord(c2x, c2y): &Coord) -> usize {
@@ -25,8 +25,8 @@ fn walk_non_repeating(n: usize) -> impl Iterator<Item = (usize, usize)> {
     (0..(n - 1)).flat_map(move |i| (i..n).map(move |j| (i, j)))
 }
 
-fn solution(input: impl Input) -> usize {
-    let points = get_points(input.lines());
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
+    let points = get_points(input);
 
     walk_non_repeating(points.len())
         .map(|(i, j)| area(&points[i], &points[j]))

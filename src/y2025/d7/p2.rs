@@ -38,10 +38,10 @@ fn eval_splits(
         })
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     let mut lines = input.lines();
     let source = lines.next().unwrap().find('S').unwrap();
-    let splitters = lines.map(|l| get_splitter_positions(&l));
+    let splitters = lines.map(get_splitter_positions);
 
     splitters
         .fold(

@@ -1,7 +1,7 @@
 use crate::prelude::*;
 use std::collections::HashSet;
 
-fn get_ranges(input: impl Input) -> Vec<(usize, usize)> {
+fn get_ranges<'a>(input: &'a impl Input<'a>) -> Vec<(usize, usize)> {
     let mut ranges = input
         .split_delimeter(&',')
         .map(|range| {
@@ -79,7 +79,7 @@ fn is_in_ranges(num: usize, ranges: &[(usize, usize)]) -> bool {
     false
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     sum_doubles(&get_ranges(input))
 }
 

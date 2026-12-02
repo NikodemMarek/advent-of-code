@@ -21,11 +21,11 @@ impl From<Rotation> for u8 {
     }
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     input
         .lines()
-        .map(|l| (&*l).into())
-        .map(|r: Rotation| r.into())
+        .map(Into::<Rotation>::into)
+        .map(Into::into)
         .fold((DIAL_START, 0), |(position, zeros), r: u8| {
             let position = (position + r) % DIAL_MAX;
             (position, if position == 0 { zeros + 1 } else { zeros })

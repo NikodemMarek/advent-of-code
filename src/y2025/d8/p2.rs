@@ -1,46 +1,12 @@
 use crate::prelude::*;
 use std::collections::{BinaryHeap, HashSet};
 
-struct Coord(usize, usize, usize);
-impl From<Box<str>> for Coord {
-    fn from(value: Box<str>) -> Self {
-        let mut coords = value.split(',');
-        Self(
-            coords.next().unwrap().parse().unwrap(),
-            coords.next().unwrap().parse().unwrap(),
-            coords.next().unwrap().parse().unwrap(),
-        )
-    }
-}
-
-fn get_points(lines: impl Iterator<Item = Box<str>>) -> Vec<Coord> {
-    lines.map(Coord::from).collect()
-}
-
 #[derive(PartialEq, PartialOrd, Debug)]
 struct Dist(f64, usize, usize);
 impl Eq for Dist {}
 impl Ord for Dist {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         f64::total_cmp(&self.0, &other.0)
-    }
-}
-
-impl Coord {
-    fn distance(&self, other: &Self) -> f64 {
-        let x = self
-            .0
-            .checked_sub(other.0)
-            .unwrap_or_else(|| other.0 - self.0);
-        let y = self
-            .1
-            .checked_sub(other.1)
-            .unwrap_or_else(|| other.1 - self.1);
-        let z = self
-            .2
-            .checked_sub(other.2)
-            .unwrap_or_else(|| other.2 - self.2);
-        ((x * x + y * y + z * z) as f64).sqrt()
     }
 }
 
@@ -70,8 +36,8 @@ fn merge_circuits(circuits: &mut Vec<HashSet<usize>>, (a, b): (usize, usize)) {
     }
 }
 
-fn solution(input: impl Input) -> usize {
-    let points = get_points(input.lines());
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
+    let points = super::get_points(input.lines());
 
     let mut shortest_distances = BinaryHeap::with_capacity(1000 * 1000);
     for i in 0..(points.len() - 1) {

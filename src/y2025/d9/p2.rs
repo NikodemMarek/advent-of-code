@@ -5,8 +5,8 @@ struct Coord {
     x: usize,
     y: usize,
 }
-impl From<Box<str>> for Coord {
-    fn from(value: Box<str>) -> Self {
+impl From<&str> for Coord {
+    fn from(value: &str) -> Self {
         let mut coords = value.split(',');
         Self {
             x: coords.next().unwrap().parse().unwrap(),
@@ -20,8 +20,8 @@ impl Coord {
     }
 }
 
-fn get_points(lines: impl Iterator<Item = Box<str>>) -> Vec<Coord> {
-    lines.map(Coord::from).collect()
+fn get_points<'a>(input: &'a impl Input<'a>) -> Vec<Coord> {
+    input.lines().map(Coord::from).collect()
 }
 
 fn generate_edges(points: &[Coord]) -> Vec<Edge> {
@@ -180,8 +180,8 @@ fn generate_rectangles(points: &[Coord]) -> impl Iterator<Item = Rectangle> {
         })
 }
 
-fn solution(input: impl Input) -> usize {
-    let points = get_points(input.lines());
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
+    let points = get_points(input);
 
     let edges = generate_edges(&points);
     let rectangles = generate_rectangles(&points);

@@ -1,6 +1,6 @@
 use crate::prelude::*;
 
-fn get_ranges(lines: impl Iterator<Item = Box<str>>) -> Vec<(usize, usize)> {
+fn get_ranges<'a>(lines: impl Iterator<Item = &'a str>) -> Vec<(usize, usize)> {
     let mut ranges = lines
         .map(|range| {
             let mut split = range.splitn(2, '-');
@@ -52,7 +52,7 @@ fn is_in_ranges(num: usize, ranges: &[(usize, usize)]) -> bool {
     false
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     let mut input = input.lines();
 
     let ranges = get_ranges(input.by_ref().take_while(|l| **l != *""));

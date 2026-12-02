@@ -16,11 +16,11 @@ impl From<Rotation> for i16 {
     }
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     input
         .lines()
-        .map(|l| (&*l).into())
-        .map(|r: Rotation| r.into())
+        .map(Into::<Rotation>::into)
+        .map(Into::into)
         .fold((DIAL_START, 0), |(position, zeros), r: i16| {
             let mut full_turns = (r / DIAL_MAX).abs();
             let reminder = r % DIAL_MAX;

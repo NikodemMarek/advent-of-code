@@ -6,7 +6,7 @@ struct Present {
     elements: usize,
 }
 impl Present {
-    fn parse(rows: impl Iterator<Item = Box<str>>) -> Self {
+    fn parse<'a>(rows: impl Iterator<Item = &'a str>) -> Self {
         let elements = rows.fold(0, |elements, row| {
             elements + row.chars().filter(|c| *c == '#').count()
         });
@@ -36,7 +36,7 @@ impl Region {
     }
 }
 
-fn parse_input(mut input: impl Iterator<Item = Box<str>>) -> (Box<[Present]>, HashSet<Region>) {
+fn parse_input<'a>(mut input: impl Iterator<Item = &'a str>) -> (Box<[Present]>, HashSet<Region>) {
     let mut presents_iter = input.by_ref().take(6 * 5);
     let mut presents = Vec::new();
     while presents_iter.by_ref().next().is_some() {
@@ -44,11 +44,11 @@ fn parse_input(mut input: impl Iterator<Item = Box<str>>) -> (Box<[Present]>, Ha
         presents_iter.next();
     }
 
-    let regions = input.map(|l| Region::parse(&l)).collect();
+    let regions = input.map(Region::parse).collect();
     (presents.into(), regions)
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     let (presents, regions) = parse_input(input.lines());
 
     regions

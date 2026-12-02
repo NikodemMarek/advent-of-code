@@ -19,7 +19,7 @@ impl NMostCommon {
     }
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     let common = input.lines().map(|l| l.parse::<usize>().unwrap()).fold(
         (HashMap::new(), NMostCommon(3, HashMap::new())),
         |(mut ids, mut common), id| {

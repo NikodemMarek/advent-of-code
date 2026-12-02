@@ -1,6 +1,6 @@
 use crate::prelude::*;
 
-fn get_column(lines: &[Box<str>]) -> impl Iterator<Item = Option<usize>> {
+fn get_column(lines: &[&str]) -> impl Iterator<Item = Option<usize>> {
     (0..lines[0].len())
         .map(move |i| {
             String::into_boxed_str(
@@ -15,7 +15,7 @@ fn get_column(lines: &[Box<str>]) -> impl Iterator<Item = Option<usize>> {
         .map(|c| c.parse().ok())
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     let mut lines = input.lines().collect::<Vec<_>>();
     let opers = lines.pop().unwrap();
     let mut operators = opers

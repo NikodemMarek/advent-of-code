@@ -72,7 +72,7 @@ fn remove_rolls(array: &mut [Vec<char>], neighbours: &mut [Vec<u8>]) -> usize {
         .count()
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     let mut array = input
         .lines()
         .map(|l| l.chars().collect::<Vec<_>>())

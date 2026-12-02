@@ -5,8 +5,8 @@ struct Machine {
     buttons: Box<[Button]>,
     joltages: Joltages,
 }
-impl From<Box<str>> for Machine {
-    fn from(value: Box<str>) -> Self {
+impl From<&str> for Machine {
+    fn from(value: &str) -> Self {
         let mut value = value.split(' ').peekable();
         value.next().unwrap();
 
@@ -194,7 +194,7 @@ fn configure(joltages: Joltages, patterns: &Patterns) -> Option<usize> {
     get_min_presses(&mut cache, patterns, joltages)
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     input
         .lines()
         .map(Machine::from)

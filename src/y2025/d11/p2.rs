@@ -88,11 +88,8 @@ fn find_paths(
     paths_reaching_out
 }
 
-fn solution(input: impl Input) -> usize {
-    let trees = input
-        .lines()
-        .map(|l| parse_line(&l))
-        .collect::<HashMap<_, _>>();
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
+    let trees = input.lines().map(parse_line).collect::<HashMap<_, _>>();
 
     let mut nodes_ref = FromNodeToOutThrough::new();
     find_paths(&mut nodes_ref, "svr", &trees, Reached::None, 0)

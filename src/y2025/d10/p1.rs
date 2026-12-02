@@ -6,8 +6,8 @@ struct Machine {
     lights: usize,
     buttons: HashSet<usize>,
 }
-impl From<Box<str>> for Machine {
-    fn from(value: Box<str>) -> Self {
+impl From<&str> for Machine {
+    fn from(value: &str) -> Self {
         let mut value = value.split(' ');
         let (lights_number, lights) = {
             let lights = value.next().unwrap();
@@ -73,7 +73,7 @@ fn get_lowest_clicks(
     }
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     input
         .lines()
         .map(Machine::from)

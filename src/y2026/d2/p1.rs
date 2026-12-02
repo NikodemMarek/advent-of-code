@@ -41,7 +41,7 @@ impl Waypoint {
     }
 }
 
-fn get_path(input: impl Input) -> impl Iterator<Item = Waypoint> {
+fn get_path<'a>(input: &'a impl Input<'a>) -> impl Iterator<Item = Waypoint> {
     input.chars().map(Into::into)
 }
 
@@ -57,7 +57,7 @@ fn distance(from: Waypoint, to: Waypoint) -> usize {
     }
 }
 
-fn solution(input: impl Input) -> usize {
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
     let path = get_path(input);
 
     let mut total_distance = 0;
