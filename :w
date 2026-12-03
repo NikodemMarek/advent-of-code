@@ -1,0 +1,23 @@
+use std::collections::HashSet;
+
+use crate::prelude::*;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+struct Coord {
+    x: usize,
+    y: usize,
+}
+
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
+    let tree_coords = input
+        .lines()
+        .enumerate()
+        .flat_map(|(line, l)| l.chars().enumerate())
+        .filter(|(_, c)| *c == '#')
+        .map(move |(column, _)| Coord { x: line, y: column })
+        .collect::<HashSet<_>>();
+
+    0
+}
+
+crate::register!(2026, 3, 1, solution);

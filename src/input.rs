@@ -29,6 +29,11 @@ impl<'a> Input<'a> for FileInput {
 
 #[derive(Clone)]
 pub struct StrInput<'a>(&'a str);
+impl<'a> StrInput<'a> {
+    pub(crate) fn new(input: &'a str) -> Self {
+        Self(input)
+    }
+}
 impl<'a> From<&'a FileInput> for StrInput<'a> {
     fn from(input: &'a FileInput) -> Self {
         Self(input.blob())
