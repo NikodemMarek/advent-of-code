@@ -1,12 +1,7 @@
 use std::collections::HashSet;
 
+use super::*;
 use crate::prelude::*;
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-struct Coord {
-    x: usize,
-    y: usize,
-}
 
 fn edge_coords(size: usize) -> impl Iterator<Item = Coord> {
     std::iter::once(Coord {
@@ -96,11 +91,8 @@ fn count_squares(
         + subsequent_count
 }
 
-fn solution<'a>(input: &'a impl Input<'a>) -> usize {
-    // We assume the forrest is square.
-    let size = input.lines().next().unwrap().len();
-
-    let tree_coords = input
+fn get_tree_coords<'a>(input: &'a impl Input<'a>) -> HashSet<Coord> {
+    input
         .lines()
         .enumerate()
         .flat_map(|(line, l)| {
@@ -109,7 +101,14 @@ fn solution<'a>(input: &'a impl Input<'a>) -> usize {
                 .filter(|(_, c)| *c == '#')
                 .map(move |(column, _)| Coord { x: line, y: column })
         })
-        .collect::<HashSet<_>>();
+        .collect()
+}
+
+fn solution<'a>(input: &'a impl Input<'a>) -> usize {
+    // We assume the forrest is square.
+    let size = input.lines().next().unwrap().len();
+
+    let tree_coords = get_tree_coords(input);
 
     edge_coords(size)
         .map(|corner| count_squares(&tree_coords, corner))
