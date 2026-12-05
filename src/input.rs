@@ -6,12 +6,9 @@ pub trait Input<'a> {
     fn chars(&'a self) -> impl Iterator<Item = char> {
         self.blob().chars().filter(|c| *c != '\n')
     }
-    fn split_delimeter(&'a self, delimeter: &'static char) -> impl Iterator<Item = Box<str>> {
-        self.lines().flat_map(|l| {
-            l.split(*delimeter)
-                .map(|e| String::into_boxed_str(e.to_owned()))
-                .collect::<Vec<_>>()
-        })
+    fn split_delimeter(&'a self, delimeter: &'static char) -> impl Iterator<Item = &'a str> {
+        self.lines()
+            .flat_map(|l| l.split(*delimeter).collect::<Vec<_>>())
     }
 }
 

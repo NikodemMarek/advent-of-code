@@ -1,8 +1,6 @@
 mod p1;
 mod p2;
 
-use crate::prelude::*;
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 enum Color {
     Red,
