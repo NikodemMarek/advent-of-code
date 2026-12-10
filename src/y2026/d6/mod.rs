@@ -3,7 +3,7 @@ mod p2;
 
 use std::collections::{HashMap, HashSet};
 
-use crate::prelude::*;
+use crate::{prelude::*, utils::*};
 
 #[derive(Debug, Clone, Copy)]
 enum Connection {
@@ -64,84 +64,42 @@ fn connections<'a>(input: &'a impl Input<'a>) -> HashMap<usize, Connection> {
     })
 }
 
-struct Mesh<const N: usize>([[usize; N]; N]);
-impl<const N: usize> Mesh<N> {
-    fn new() -> Self {
-        Self([[0; N]; N])
-    }
-
-    fn in_bounds(x: isize, y: isize) -> bool {
-        !(x < 0 || x as usize >= N || y < 0 || y as usize >= N)
-    }
-    fn get(&self, x: usize, y: usize) -> usize {
-        self.0[y][x]
-    }
-    fn get_mut(&mut self, x: usize, y: usize) -> &mut usize {
-        &mut self.0[y][x]
-    }
-
-    fn get_two_mut(
-        &mut self,
-        (x0, y0): (usize, usize),
-        (x1, y1): (usize, usize),
-    ) -> (&mut usize, &mut usize) {
-        debug_assert!((x0, y0) != (x1, y1));
-        let base = self.0.as_mut_ptr().cast::<usize>();
-        let idx0 = y0 * N + x0;
-        let idx1 = y1 * N + x1;
-        unsafe { (&mut *base.add(idx0), &mut *base.add(idx1)) }
-    }
-
-    fn get_neigh_loc(x: usize, y: usize) -> impl Iterator<Item = (usize, usize)> {
-        [
-            (x as isize - 1, y as isize),
-            (x as isize, y as isize - 1),
-            (x as isize + 1, y as isize),
-            (x as isize, y as isize + 1),
-        ]
+type Mesh = Board<usize>;
+fn in_bounds(mesh: &Mesh, Coord { x, y }: Coord) -> bool {
+    !(x < 0 || x as usize >= mesh.size() || y < 0 || y as usize >= mesh.size())
+}
+fn get_neigh_loc(mesh: &Mesh, loc: Coord) -> impl Iterator<Item = Coord> {
+    let left = loc + Coord::new(-1, 0);
+    let top = loc + Coord::new(0, -1);
+    let right = loc + Coord::new(1, 0);
+    let bottom = loc + Coord::new(0, 1);
+    [left, top, bottom, right]
         .into_iter()
-        .filter(|(x, y)| Self::in_bounds(*x, *y))
-        .map(|(x, y)| (x as usize, y as usize))
-    }
-}
-impl<const N: usize> std::fmt::Debug for Mesh<N> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        for y in 0..N {
-            for x in 0..N {
-                let _ = write!(f, "{:>5}", self.get(x, y));
-            }
-            let _ = writeln!(f);
-        }
-        Ok(())
-    }
+        .filter(|loc| in_bounds(mesh, *loc))
 }
 
-fn ring_top(size: usize) -> impl Iterator<Item = (usize, usize)> {
-    (0..size - 2).map(|i| (i + 1, 0))
+fn ring_top(size: usize) -> impl Iterator<Item = Coord> {
+    (0..size - 2).map(|i| Coord::new(i as isize + 1, 0))
 }
-fn ring_right(size: usize) -> impl Iterator<Item = (usize, usize)> {
-    (0..size - 2).map(move |i| (size - 1, i + 1))
+fn ring_right(size: usize) -> impl Iterator<Item = Coord> {
+    (0..size - 2).map(move |i| Coord::new(size as isize - 1, i as isize + 1))
 }
-fn ring_bottom(size: usize) -> impl Iterator<Item = (usize, usize)> {
-    (0..size - 2).map(move |i| (size - 2 - i, size - 1))
+fn ring_bottom(size: usize) -> impl Iterator<Item = Coord> {
+    (0..size - 2).map(move |i| Coord::new(size as isize - 2 - i as isize, size as isize - 1))
 }
-fn ring_left(size: usize) -> impl Iterator<Item = (usize, usize)> {
-    (0..size - 2).map(move |i| (0, size - 2 - i))
+fn ring_left(size: usize) -> impl Iterator<Item = Coord> {
+    (0..size - 2).map(move |i| Coord::new(0, size as isize - 2 - i as isize))
 }
-fn ring(size: usize, (ox, oy): (usize, usize)) -> impl Iterator<Item = (usize, usize)> {
+fn ring(size: usize, o: Coord) -> impl Iterator<Item = Coord> {
     ring_top(size)
         .chain(ring_right(size))
         .chain(ring_bottom(size))
         .chain(ring_left(size))
-        .map(move |(x, y)| (ox + x, oy + y))
+        .map(move |loc| o + loc)
 }
 
-fn do_light<const N: usize>(
-    mesh: &mut Mesh<N>,
-    connections: &mut HashMap<usize, Connection>,
-    (x, y): (usize, usize),
-) {
-    let id = mesh.get(x, y);
+fn do_light(mesh: &mut Mesh, connections: &mut HashMap<usize, Connection>, loc: Coord) {
+    let id = mesh.get(loc);
     let connection = connections.remove(&id).unwrap();
 
     let mut neigh_ids = match connection {
@@ -150,7 +108,7 @@ fn do_light<const N: usize>(
         Connection::Middle(id0, id1, id2, id3) => HashSet::from([id0, id1, id2, id3]),
         _ => unreachable!(),
     };
-    let mut neigh_locs = Mesh::<N>::get_neigh_loc(x, y).filter(|(x, y)| match mesh.get(*x, *y) {
+    let mut neigh_locs = get_neigh_loc(mesh, loc).filter(|loc| match mesh.get(*loc) {
         0 => true,
         id => {
             neigh_ids.remove(&id);
@@ -159,14 +117,17 @@ fn do_light<const N: usize>(
     });
 
     let (edge_loc, middle_loc) = match (neigh_locs.next(), neigh_locs.next()) {
-        (Some((x, y)), None) => {
+        (Some(loc), None) => {
             // We are at the corner or in the middle
-            let only_unknown_neigh = mesh.get_mut(x, y);
-            *only_unknown_neigh = neigh_ids.drain().next().unwrap();
+            drop(neigh_locs);
+            mesh.set(loc, neigh_ids.drain().next().unwrap());
             return;
         }
-        (Some(a_loc @ (ax, ay)), Some(b_loc))
-            if 0 == ax || 0 == ay || N - 1 == ax || N - 1 == ay =>
+        (Some(a_loc @ Coord { x: ax, y: ay }), Some(b_loc))
+            if 0 == ax
+                || 0 == ay
+                || mesh.size() as isize - 1 == ax
+                || mesh.size() as isize - 1 == ay =>
         {
             (a_loc, b_loc)
         }
@@ -190,44 +151,54 @@ fn do_light<const N: usize>(
     } else {
         (aid, bid)
     };
-    let (edge, middle) = mesh.get_two_mut(edge_loc, middle_loc);
-    *middle = middle_id;
-    *edge = edge_id;
+
+    mesh.set(edge_loc, edge_id);
+    mesh.set(middle_loc, middle_id);
 }
 
-fn mesh<const N: usize>(mut connections: HashMap<usize, Connection>) -> Mesh<N> {
-    let mut mesh = Mesh::<N>::new();
+fn mesh(n: usize, mut connections: HashMap<usize, Connection>) -> Mesh {
+    let mut mesh = Mesh::new(n, 0usize);
 
     let (corner_id, connection) = connections
         .iter()
         .find(|(_, c)| matches!(c, Connection::Corner(_, _)))
         .unwrap();
 
-    *mesh.get_mut(0, 0) = *corner_id;
+    mesh.set(Coord::new(0, 0), *corner_id);
     let Connection::Corner(id0, id1) = connection else {
         unreachable!();
     };
-    *mesh.get_mut(1, 0) = *id0;
-    *mesh.get_mut(0, 1) = *id1;
+    mesh.set(Coord::new(1, 0), *id0);
+    mesh.set(Coord::new(0, 1), *id1);
 
-    for loc in ring_top(N) {
+    for loc in ring_top(n) {
         do_light(&mut mesh, &mut connections, loc);
     }
-    do_light(&mut mesh, &mut connections, (N - 1, 0));
-    for loc in ring_right(N) {
+    do_light(&mut mesh, &mut connections, Coord::new(n as isize - 1, 0));
+    for loc in ring_right(n) {
         do_light(&mut mesh, &mut connections, loc);
     }
-    do_light(&mut mesh, &mut connections, (N - 1, N - 1));
-    for loc in ring_bottom(N) {
+    do_light(
+        &mut mesh,
+        &mut connections,
+        Coord::new(n as isize - 1, n as isize - 1),
+    );
+    for loc in ring_bottom(n) {
         do_light(&mut mesh, &mut connections, loc);
     }
-    do_light(&mut mesh, &mut connections, (0, N - 1));
-    for loc in ring_left(N) {
+    do_light(&mut mesh, &mut connections, Coord::new(0, n as isize - 1));
+    for loc in ring_left(n) {
         do_light(&mut mesh, &mut connections, loc);
     }
 
-    for r in 1..N / 2 {
-        for loc in ring(N - r * 2, (r, r)) {
+    for r in 1..n / 2 {
+        for loc in ring(
+            n - r * 2,
+            Coord::new(
+                Into::<usize>::into(r) as isize,
+                Into::<usize>::into(r) as isize,
+            ),
+        ) {
             do_light(&mut mesh, &mut connections, loc);
         }
     }
