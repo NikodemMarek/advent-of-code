@@ -1,4 +1,5 @@
 mod p1;
+mod p2;
 
 use crate::prelude::*;
 
@@ -65,6 +66,6 @@ impl From<&str> for Instruction {
     }
 }
 
-fn instructions<'a>(input: &'a impl Input<'a>) -> impl Iterator<Item = Instruction> {
+fn instructions<'a>(input: &'a impl Input<'a>) -> impl DoubleEndedIterator<Item = Instruction> {
     input.lines().map(Instruction::from)
 }

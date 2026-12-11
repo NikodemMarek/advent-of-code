@@ -1,6 +1,6 @@
 pub trait Input<'a> {
     fn blob(&'a self) -> &'a str;
-    fn lines(&'a self) -> impl Iterator<Item = &'a str> {
+    fn lines(&'a self) -> impl Iterator<Item = &'a str> + DoubleEndedIterator {
         self.blob().lines()
     }
     fn chars(&'a self) -> impl Iterator<Item = char> {
