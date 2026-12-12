@@ -1,6 +1,6 @@
 pub trait Input<'a> {
     fn blob(&'a self) -> &'a str;
-    fn lines(&'a self) -> impl Iterator<Item = &'a str> + DoubleEndedIterator {
+    fn lines(&'a self) -> impl DoubleEndedIterator<Item = &'a str> {
         self.blob().lines()
     }
     fn chars(&'a self) -> impl Iterator<Item = char> {
@@ -27,7 +27,7 @@ impl<'a> Input<'a> for FileInput {
 #[derive(Clone)]
 pub struct StrInput<'a>(&'a str);
 impl<'a> StrInput<'a> {
-    pub(crate) fn new(input: &'a str) -> Self {
+    pub fn new(input: &'a str) -> Self {
         Self(input)
     }
 }

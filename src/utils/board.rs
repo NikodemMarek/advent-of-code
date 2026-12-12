@@ -1,15 +1,18 @@
 use crate::utils::*;
 
-pub struct Board<T>(Box<[T]>, usize);
+pub struct Board<T>(Box<[T]>, usize, usize);
 impl<T: Clone> Board<T> {
-    pub fn new(n: usize, fill: T) -> Self {
-        Self(vec![fill; n * n].into_boxed_slice(), n)
+    pub fn new_square(n: usize, fill: T) -> Self {
+        Self(vec![fill; n * n].into_boxed_slice(), n, n)
+    }
+    pub fn new_rect(n: usize, m: usize, fill: T) -> Self {
+        Self(vec![fill; n * m].into_boxed_slice(), n, m)
     }
 }
 impl<T> Board<T> {
     #[inline(always)]
-    pub fn size(&self) -> usize {
-        self.1
+    pub fn size(&self) -> Coord {
+        Coord::new(self.1 as isize, self.2 as isize)
     }
     #[inline(always)]
     fn idx(&self, Coord { x, y }: Coord) -> usize {
@@ -26,11 +29,11 @@ impl<T> Board<T> {
 }
 impl<T: std::fmt::Debug> std::fmt::Debug for Board<T> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        for at in carth(self.1, self.1) {
-            if at.x as usize == self.size() - 1 {
+        for at in carth(self.size()) {
+            write!(f, "{:?}", self.get(at))?;
+            if at.x == self.size().x - 1 {
                 writeln!(f)?;
             }
-            write!(f, "{:?}", self.get(at))?;
         }
         Ok(())
     }

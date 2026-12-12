@@ -12,8 +12,7 @@ fn flip<const N: isize>(Coord { x, y }: Coord) -> Coord {
 }
 
 fn id_loc(mesh: &mut Mesh, id: usize) -> Option<Coord> {
-    let n = mesh.size();
-    carth(n, n).find(|loc| id == *mesh.get(*loc))
+    carth(mesh.size()).find(|loc| id == *mesh.get(*loc))
 }
 
 fn solution<'a>(input: &'a impl Input<'a>) -> Box<str> {

@@ -4,9 +4,9 @@ mod coord;
 pub use board::*;
 pub use coord::*;
 
-pub fn carth(m: usize, n: usize) -> impl Iterator<Item = Coord> {
-    (0..m).flat_map(move |m| {
-        (0..n).map(move |n| Coord {
+pub fn carth(Coord { x, y }: Coord) -> impl Iterator<Item = Coord> {
+    (0..y as usize).flat_map(move |m| {
+        (0..x as usize).map(move |n| Coord {
             x: n as isize,
             y: m as isize,
         })

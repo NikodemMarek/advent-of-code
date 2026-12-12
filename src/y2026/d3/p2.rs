@@ -1,5 +1,3 @@
-use std::collections::HashSet;
-
 use super::*;
 use crate::prelude::*;
 
@@ -48,7 +46,7 @@ fn get_comp(Coord { x: ax, y: ay }: Coord, Coord { x: bx, y: by }: Coord) -> (Co
     (c, d)
 }
 
-fn is_rectangle(forrest: &Forrest, a: Coord, b: Coord, c: Coord, d: Coord) -> bool {
+fn is_rectangle(forrest: &Forrest, c: Coord, d: Coord) -> bool {
     forrest.has_tree_at(c) && forrest.has_tree_at(d)
 }
 
@@ -68,7 +66,7 @@ fn solution<'a>(input: &'a impl Input<'a>) -> usize {
             }
 
             let (c, d) = get_comp(*a, *b);
-            if !is_rectangle(&forrest, *a, *b, c, d) {
+            if !is_rectangle(&forrest, c, d) {
                 return false;
             }
 

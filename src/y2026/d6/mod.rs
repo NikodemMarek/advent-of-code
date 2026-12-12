@@ -66,7 +66,7 @@ fn connections<'a>(input: &'a impl Input<'a>) -> HashMap<usize, Connection> {
 
 type Mesh = Board<usize>;
 fn in_bounds(mesh: &Mesh, Coord { x, y }: Coord) -> bool {
-    !(x < 0 || x as usize >= mesh.size() || y < 0 || y as usize >= mesh.size())
+    !(x < 0 || x >= mesh.size().x || y < 0 || y >= mesh.size().y)
 }
 fn get_neigh_loc(mesh: &Mesh, loc: Coord) -> impl Iterator<Item = Coord> {
     let left = loc + Coord::new(-1, 0);
@@ -100,7 +100,7 @@ fn ring(size: usize, o: Coord) -> impl Iterator<Item = Coord> {
 
 fn do_light(mesh: &mut Mesh, connections: &mut HashMap<usize, Connection>, loc: Coord) {
     let id = mesh.get(loc);
-    let connection = connections.remove(&id).unwrap();
+    let connection = connections.remove(id).unwrap();
 
     let mut neigh_ids = match connection {
         Connection::Corner(id0, id1) => HashSet::from([id0, id1]),
@@ -111,7 +111,7 @@ fn do_light(mesh: &mut Mesh, connections: &mut HashMap<usize, Connection>, loc: 
     let mut neigh_locs = get_neigh_loc(mesh, loc).filter(|loc| match mesh.get(*loc) {
         0 => true,
         id => {
-            neigh_ids.remove(&id);
+            neigh_ids.remove(id);
             false
         }
     });
@@ -124,10 +124,7 @@ fn do_light(mesh: &mut Mesh, connections: &mut HashMap<usize, Connection>, loc: 
             return;
         }
         (Some(a_loc @ Coord { x: ax, y: ay }), Some(b_loc))
-            if 0 == ax
-                || 0 == ay
-                || mesh.size() as isize - 1 == ax
-                || mesh.size() as isize - 1 == ay =>
+            if 0 == ax || 0 == ay || mesh.size().x - 1 == ax || mesh.size().y - 1 == ay =>
         {
             (a_loc, b_loc)
         }
@@ -157,7 +154,7 @@ fn do_light(mesh: &mut Mesh, connections: &mut HashMap<usize, Connection>, loc: 
 }
 
 fn mesh(n: usize, mut connections: HashMap<usize, Connection>) -> Mesh {
-    let mut mesh = Mesh::new(n, 0usize);
+    let mut mesh = Mesh::new_square(n, 0usize);
 
     let (corner_id, connection) = connections
         .iter()

@@ -68,9 +68,9 @@ struct Mainboard {
 impl Mainboard {
     fn new<'a>(n: usize, input: &'a impl Input<'a>) -> Self {
         let mut chars = input.chars();
-        let mut board = Board::new(n + 2, Trace::Obstruction);
+        let mut board = Board::new_square(n + 2, Trace::Obstruction);
         let mut empty = Vec::new();
-        for loc in carth(n, n).map(|loc| Coord::new(1, 1) + loc) {
+        for loc in carth(Coord::new(n as isize, n as isize)).map(|loc| Coord::new(1, 1) + loc) {
             let trace = Trace::from(chars.next().unwrap());
             board.set(loc, trace);
             if Trace::Empty == trace {
@@ -167,7 +167,7 @@ fn fill_obvious(Mainboard { board, empty }: &mut Mainboard) {
 }
 
 fn print_time(mainboard: &Mainboard) -> usize {
-    carth(mainboard.board.size() - 2, mainboard.board.size() - 2)
+    carth(mainboard.board.size() + Coord::new(-2, -2))
         .map(|loc| Coord::new(1, 1) + loc)
         .map(|at| {
             let trace = mainboard.board.get(at);
